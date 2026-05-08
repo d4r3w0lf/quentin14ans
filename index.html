@@ -1,9 +1,713 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-    <title>Hello Quentin</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;800&display=swap');
+
+  :root {
+    --ink-blue: #1a6b9a;
+    --ink-orange: #f47c20;
+    --ink-yellow: #f9e234;
+    --ink-green: #3dd68c;
+    --dark: #1a1a2e;
+    --white: #ffffff;
+    --off-white: #f8f8f5;
+    --text: #222233;
+    --muted: #888;
+    --jjba-purple: #6b2fa0;
+    --jjba-gold: #d4a017;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--white);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* INK BLOBS */
+  .ink-blob {
+    position: absolute;
+    border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+    opacity: 0.12;
+    pointer-events: none;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--off-white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 24px;
+    text-align: center;
+  }
+
+  .hero .ink-blob:nth-child(1) { width: 400px; height: 400px; background: var(--ink-blue); top: -100px; left: -100px; animation: blobFloat 8s ease-in-out infinite; }
+  .hero .ink-blob:nth-child(2) { width: 300px; height: 300px; background: var(--ink-orange); bottom: -80px; right: -80px; animation: blobFloat 10s ease-in-out infinite reverse; }
+  .hero .ink-blob:nth-child(3) { width: 200px; height: 200px; background: var(--ink-yellow); top: 40%; left: 5%; animation: blobFloat 12s ease-in-out infinite 2s; }
+
+  @keyframes blobFloat {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%; }
+    33% { transform: translate(15px, -20px) rotate(5deg); border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%; }
+    66% { transform: translate(-10px, 10px) rotate(-3deg); border-radius: 70% 30% 50% 50% / 40% 70% 30% 60%; }
+  }
+
+  .age-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ink-orange);
+    color: var(--white);
+    font-family: 'Bangers', cursive;
+    font-size: 18px;
+    letter-spacing: 3px;
+    padding: 8px 24px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    position: relative; z-index: 1;
+    animation: fadeDown 0.8s ease both;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.15);
+  }
+
+  .hero-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(56px, 13vw, 130px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.9s ease 0.2s both;
+  }
+
+  .hero-title .line1 { color: var(--ink-blue); display: block; -webkit-text-stroke: 2px var(--dark); }
+  .hero-title .line2 { color: var(--ink-orange); display: block; -webkit-text-stroke: 2px var(--dark); }
+  .hero-title .line3 { color: var(--dark); display: block; font-size: clamp(40px, 9vw, 90px); }
+
+  .hero-sub {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-top: 20px;
+    font-weight: 700;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.9s ease 0.4s both;
+  }
+
+  /* SPLAT DIVIDER */
+  .splat-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 20px 0;
+    font-size: 24px;
+  }
+
+  .splat-line {
+    flex: 1;
+    height: 3px;
+    max-width: 120px;
+    border-radius: 2px;
+  }
+
+  .splat-line.blue { background: var(--ink-blue); }
+  .splat-line.orange { background: var(--ink-orange); }
+
+  /* SECTION */
+  section {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 60px 24px;
+    position: relative; z-index: 1;
+  }
+
+  .section-label {
+    font-family: 'Bangers', cursive;
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--ink-blue);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to right, var(--ink-blue), transparent);
+    border-radius: 2px;
+  }
+
+  /* MESSAGE */
+  .message-card {
+    background: var(--off-white);
+    border: 3px solid var(--dark);
+    border-radius: 16px;
+    padding: 40px;
+    position: relative;
+    box-shadow: 6px 6px 0 var(--dark);
+  }
+
+  .message-card::before {
+    content: '❝';
+    position: absolute;
+    top: 10px; left: 20px;
+    font-size: 70px;
+    color: var(--ink-orange);
+    opacity: 0.2;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+
+  .message-text {
+    font-size: clamp(16px, 2.5vw, 20px);
+    line-height: 1.8;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .message-sig {
+    margin-top: 24px;
+    font-family: 'Bangers', cursive;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--ink-orange);
+  }
+
+  /* GIFTS */
+  .gifts-grid { display: grid; gap: 16px; }
+
+  .gift-card {
+    border: 3px solid var(--dark);
+    border-radius: 16px;
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 20px;
+    align-items: start;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background: var(--white);
+    box-shadow: 4px 4px 0 var(--dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gift-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--dark);
+  }
+
+  .gift-card.blue-accent { border-color: var(--ink-blue); box-shadow: 4px 4px 0 var(--ink-blue); }
+  .gift-card.blue-accent:hover { box-shadow: 6px 6px 0 var(--ink-blue); }
+  .gift-card.orange-accent { border-color: var(--ink-orange); box-shadow: 4px 4px 0 var(--ink-orange); }
+  .gift-card.orange-accent:hover { box-shadow: 6px 6px 0 var(--ink-orange); }
+  .gift-card.purple-accent { border-color: var(--jjba-purple); box-shadow: 4px 4px 0 var(--jjba-purple); }
+  .gift-card.purple-accent:hover { box-shadow: 6px 6px 0 var(--jjba-purple); }
+
+  .gift-icon {
+    width: 64px; height: 64px;
+    border-radius: 12px;
+    border: 2px solid var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .gift-icon.blue-bg { background: #def0fa; }
+  .gift-icon.orange-bg { background: #fdecd8; }
+  .gift-icon.purple-bg { background: #ede0f5; }
+
+  .gift-number {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .gift-title {
+    font-family: 'Bangers', cursive;
+    font-size: 24px;
+    letter-spacing: 1px;
+    color: var(--dark);
+    margin-bottom: 8px;
+    line-height: 1.1;
+  }
+
+  .gift-desc {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+    font-weight: 600;
+  }
+
+  .gift-desc strong { color: var(--text); }
+
+  .tag {
+    display: inline-block;
+    font-family: 'Bangers', cursive;
+    font-size: 13px;
+    letter-spacing: 2px;
+    padding: 3px 12px;
+    border-radius: 100px;
+    margin-top: 10px;
+    border: 2px solid;
+  }
+
+  .tag.blue { color: var(--ink-blue); border-color: var(--ink-blue); background: #def0fa; }
+  .tag.orange { color: var(--ink-orange); border-color: var(--ink-orange); background: #fdecd8; }
+  .tag.purple { color: var(--jjba-purple); border-color: var(--jjba-purple); background: #ede0f5; }
+
+  /* ISA BADGE */
+  .isa-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--jjba-gold);
+    color: var(--dark);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-left: 8px;
+    border: 2px solid var(--dark);
+  }
+
+  /* ENIGME */
+  .enigme-card {
+    background: var(--dark);
+    border: 3px solid var(--dark);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 6px 6px 0 var(--ink-orange);
+  }
+
+  .enigme-header {
+    background: var(--ink-orange);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .enigme-header-title {
+    font-family: 'Bangers', cursive;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--dark);
+  }
+
+  .enigme-header-sub {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.5);
+    margin-top: 2px;
+  }
+
+  .enigme-body { padding: 28px; }
+
+  .clue {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .clue.revealed {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .clue:last-child { border-bottom: none; }
+
+  .clue-num {
+    font-family: 'Bangers', cursive;
+    font-size: 22px;
+    color: var(--ink-orange);
+    min-width: 36px;
+    line-height: 1;
+  }
+
+  .clue-text {
+    font-size: 15px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.5;
+    font-weight: 600;
+    padding-top: 2px;
+  }
+
+  .clue-hidden {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.3);
+    font-weight: 600;
+  }
+
+  .reveal-btn {
+    margin-top: 24px;
+    width: 100%;
+    padding: 14px;
+    background: var(--ink-orange);
+    color: var(--dark);
+    font-family: 'Bangers', cursive;
+    font-size: 22px;
+    letter-spacing: 3px;
+    border: 3px solid var(--dark);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.4);
+  }
+
+  .reveal-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.4);
+  }
+
+  .reveal-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 rgba(0,0,0,0.4);
+  }
+
+  .reveal-btn:disabled {
+    background: #555;
+    color: #888;
+    cursor: default;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .final-reveal {
+    display: none;
+    margin-top: 20px;
+    background: linear-gradient(135deg, var(--ink-blue), var(--jjba-purple));
+    border: 3px solid var(--dark);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+  }
+
+  .final-reveal.show { display: block; }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .final-title {
+    font-family: 'Bangers', cursive;
+    font-size: 32px;
+    letter-spacing: 3px;
+    color: var(--ink-yellow);
+    margin-bottom: 8px;
+    -webkit-text-stroke: 1px rgba(0,0,0,0.3);
+  }
+
+  .final-desc {
+    font-size: 16px;
+    color: rgba(255,255,255,0.9);
+    font-weight: 700;
+  }
+
+  /* PRINT SECTION */
+  .print-section {
+    background: var(--off-white);
+    border: 3px dashed #ccc;
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .print-title {
+    font-family: 'Bangers', cursive;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  #qr-print {
+    display: inline-block;
+    background: white;
+    padding: 12px;
+    border: 2px solid var(--dark);
+    border-radius: 8px;
+    box-shadow: 3px 3px 0 var(--dark);
+  }
+
+  .qr-url {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 60px 24px 48px;
+    border-top: 3px solid var(--dark);
+    background: var(--dark);
+  }
+
+  .footer-emoji { font-size: 40px; display: block; margin-bottom: 16px; animation: heartbeat 2s ease-in-out infinite; }
+  @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+  .footer-sig {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(22px, 5vw, 36px);
+    letter-spacing: 3px;
+    color: var(--ink-orange);
+  }
+
+  .footer-sub {
+    margin-top: 10px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* PRINT MEDIA */
+  @media print {
+    .enigme-card, .hero, footer { display: none; }
+    .print-section { border: none; }
+  }
+</style>
 </head>
 <body>
-    <h1>Hello Quentin</h1>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="ink-blob"></div>
+  <div class="ink-blob"></div>
+  <div class="ink-blob"></div>
+
+  <div class="age-badge">🦑 14 ANS 🎮</div>
+  <h1 class="hero-title">
+    <span class="line1">Joyeux</span>
+    <span class="line2">Anniversaire</span>
+    <span class="line3">Quentin !</span>
+  </h1>
+  <p class="hero-sub">Turf War • Manga • Hockey • 14 ans</p>
+</div>
+
+<!-- MESSAGE -->
+<section>
+  <div class="section-label reveal">Un mot de Papa</div>
+  <div class="message-card reveal reveal-delay-1">
+    <p class="message-text">
+      "Tu couvres les buts au hockey et tu couvres la map d'encre sur Splatoon — dans les deux cas, tu as la situation bien en main. Mais au-delà du jeu et du sport, c'est ta curiosité dont je suis admiratif : les sciences, les mangas, les histoires que tu explores sans t'arrêter. À 14 ans, tu as un univers bien à toi. Je t'aime très fort mon loulou."
+    </p>
+    <p class="message-sig">— Papa 🖤</p>
+  </div>
+</section>
+
+<div style="max-width:760px;margin:0 auto;padding:0 24px">
+  <div class="splat-divider reveal">
+    <div class="splat-line blue"></div>
+    <span>🦑</span>
+    <div class="splat-line orange"></div>
+  </div>
+</div>
+
+<!-- CADEAUX -->
+<section>
+  <div class="section-label reveal">Tes Cadeaux</div>
+  <div class="gifts-grid">
+
+    <!-- CADEAU 1 -->
+    <div class="gift-card purple-accent reveal reveal-delay-1">
+      <div class="gift-icon purple-bg">📚</div>
+      <div>
+        <div class="gift-number">Cadeau 01</div>
+        <div class="gift-title">JoJo's Bizarre Adventure — Saison 1 <span class="isa-badge">🎁 Isa</span></div>
+        <div class="gift-desc">
+          Le début de l'aventure des Joestar — <strong>Phantom Blood & Battle Tendency</strong>. L'origine de tout. Offert par Isa.
+        </div>
+        <span class="tag purple">Manga 📖</span>
+      </div>
+    </div>
+
+    <!-- CADEAU 2 -->
+    <div class="gift-card purple-accent reveal reveal-delay-2">
+      <div class="gift-icon purple-bg">📚</div>
+      <div>
+        <div class="gift-number">Cadeau 02</div>
+        <div class="gift-title">JoJo's Bizarre Adventure — Saison 2</div>
+        <div class="gift-desc">
+          La suite ! <strong>Stardust Crusaders</strong> et l'arrivée de Jotaro Kujo. ORAH !
+        </div>
+        <span class="tag purple">Manga 📖</span>
+      </div>
+    </div>
+
+    <!-- CADEAU 3 -->
+    <div class="gift-card blue-accent reveal reveal-delay-3">
+      <div class="gift-icon blue-bg">🎮</div>
+      <div>
+        <div class="gift-number">Cadeau 03</div>
+        <div class="gift-title">Tomodachi Life</div>
+        <div class="gift-desc">
+          Crée ton île, peuple-la de tes personnages, et laisse la folie opérer. <strong>Ton monde, tes règles.</strong>
+        </div>
+        <span class="tag blue">Jeu Switch 🎮</span>
+      </div>
+    </div>
+
+    <!-- CADEAU 4 ENIGME -->
+    <div class="gift-card orange-accent reveal reveal-delay-4">
+      <div class="gift-icon orange-bg">❓</div>
+      <div>
+        <div class="gift-number">Cadeau 04</div>
+        <div class="gift-title">Cadeau Mystère 🔒</div>
+        <div class="gift-desc">
+          Un cadeau secret t'attend... mais d'abord, tu dois le deviner. Résous l'énigme ci-dessous !
+        </div>
+        <span class="tag orange">Défi 🧩</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ENIGME -->
+<section>
+  <div class="section-label reveal">L'Énigme du Cadeau Mystère</div>
+  <div class="enigme-card reveal reveal-delay-1">
+    <div class="enigme-header">
+      <div>
+        <div class="enigme-header-title">🧩 Qui suis-je ?</div>
+        <div class="enigme-header-sub">Dévoile les indices un par un</div>
+      </div>
+    </div>
+    <div class="enigme-body">
+      <div id="clues-container"></div>
+      <button class="reveal-btn" id="reveal-btn" onclick="revealNext()">► INDICE SUIVANT</button>
+      <div class="final-reveal" id="final-reveal">
+        <div class="final-title">🎉 FÉLICITATIONS !</div>
+        <div class="final-desc">Tu as trouvé ? C'est la <strong>Manette Pro Switch</strong> aux couleurs de <strong>Splatoon 3</strong> ! 🦑🎮</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINT / QR -->
+<section>
+  <div class="print-section reveal">
+    <div class="print-title">📱 Scanne pour accéder à cette page</div>
+    <div id="qr-print"></div>
+    <div class="qr-url">d4r3w0lf.github.io/quentin14ans</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-emoji">🖤</span>
+  <div class="footer-sig">Avec tout mon amour, Papa</div>
+  <div class="footer-sub">Pour tes 14 ans — 2026</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  const clues = [
+    "Je suis un objet électronique.",
+    "Je me recharge.",
+    "Je vibre.",
+    "Papa a cherché longtemps pour me trouver.",
+    "Je suis en édition limitée — je suis rare.",
+    "Mon design est inspiré d'un univers que tu adores.",
+    "Je suis aux couleurs bleues et oranges de Splatsville.",
+    "Les Inklings me reconnaîtraient immédiatement.",
+    "Mon nom contient le mot \"Pro\".",
+    "Je suis la Manette Pro Switch... habillée aux couleurs de Splatoon 3. 🦑"
+  ];
+
+  let current = 0;
+  const container = document.getElementById('clues-container');
+  const btn = document.getElementById('reveal-btn');
+  const finalReveal = document.getElementById('final-reveal');
+
+  // Init: show all as hidden
+  clues.forEach((_, i) => {
+    const div = document.createElement('div');
+    div.className = 'clue';
+    div.id = 'clue-' + i;
+    div.innerHTML = `<div class="clue-num">${String(i+1).padStart(2,'0')}</div><div class="clue-text clue-hidden">••••••••••••••</div>`;
+    container.appendChild(div);
+  });
+
+  function revealNext() {
+    if (current >= clues.length) return;
+    const clueEl = document.getElementById('clue-' + current);
+    clueEl.querySelector('.clue-text').textContent = clues[current];
+    clueEl.querySelector('.clue-text').classList.remove('clue-hidden');
+    setTimeout(() => clueEl.classList.add('revealed'), 10);
+    current++;
+    if (current >= clues.length) {
+      btn.disabled = true;
+      btn.textContent = '✓ TOUS LES INDICES RÉVÉLÉS';
+      setTimeout(() => finalReveal.classList.add('show'), 600);
+    }
+  }
+
+  // QR Code
+  new QRCode(document.getElementById("qr-print"), {
+    text: "https://d4r3w0lf.github.io/quentin14ans",
+    width: 160,
+    height: 160,
+    colorDark: "#000000",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
 </body>
 </html>
